@@ -43,7 +43,29 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest tests.test_loss -v
 ```
 
-## Следующие этапы
+## Четвёртый этап. Сеть и обучение
 
-1. Собрать сеть из двух полносвязных слоёв с ReLU между ними и обучить её на мини-батчах.
-2. Сравнить две ширины скрытого слоя на валидационной выборке. Оценить выбранную сеть на тестовой выборке и разобрать три ошибки.
+Модель `MLP` состоит из двух полносвязных слоёв с ReLU между ними.
+`train_epoch` перемешивает данные, обрабатывает их мини-батчами и
+обновляет параметры после расчёта градиентов обоих слоёв.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_model tests.test_training -v
+.\.venv\Scripts\python.exe -m unittest discover -v
+```
+
+Данные и запуск эксперимента обслуживают `mnist_numpy/data.py` и `train.py`
+из шаблона задания. Для быстрой проверки на MNIST выполните:
+
+```powershell
+.\.venv\Scripts\python.exe -m mnist_numpy.data
+.\.venv\Scripts\python.exe train.py --epochs 2 --limit-train 1024 --run-dir runs/quick
+```
+
+Скачанные данные сохраняются в `data/mnist/`. Результаты запуска
+`history.csv` и `metrics.json` сохраняются в `runs/quick/`.
+
+## Следующий этап
+
+Сравнить две ширины скрытого слоя на валидационной выборке. Оценить выбранную
+сеть на тестовой выборке и разобрать три ошибки.
